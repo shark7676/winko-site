@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://winkocam.com/sitemap.xml
