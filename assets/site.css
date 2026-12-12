@@ -27,6 +27,12 @@ em{font-style:normal;color:var(--rose)}
 .lang summary::before{content:"";position:absolute;inset:0;z-index:-1;border:12px solid transparent;border-image:url(img/card-wide.webp) 48 fill / 12px stretch;filter:drop-shadow(0 4px 4px rgba(42,37,33,.3));transition:filter .09s}
 .lang summary::-webkit-details-marker{display:none}
 .lang summary svg{width:14px;height:14px;flex:none}
+.lang summary .cv{width:12px;height:8px;margin-left:2px}
+/* 언어를 바꿀 수 있다는 손글씨 메모와 빨간 화살표 */
+.lang summary .hint{position:absolute;right:calc(100% + 2px);top:50%;transform:translateY(-70%) rotate(-4deg);display:flex;align-items:flex-end;gap:2px;white-space:nowrap;pointer-events:none;font-family:var(--f-hand),cursive;font-size:21px;line-height:1;color:var(--rose)}
+.lang summary .hint svg{width:34px;height:20px;flex:none;margin-bottom:-8px}
+.lang[open] summary .hint{opacity:0}
+@media (max-width:419px){.lang summary .hint{font-size:17px}.lang summary .hint svg{width:24px}.lang summary{padding:0 22px 0 20px}}
 .lang[open] summary,.lang summary:active{transform:translateY(2px)}
 .lang[open] summary::before,.lang summary:active::before{filter:drop-shadow(0 1px 1px rgba(42,37,33,.3))}
 .lang ul{position:absolute;right:0;top:calc(100% + 6px);list-style:none;background:var(--print);border:1px solid #cfc6b4;box-shadow:0 2px 4px rgba(42,37,33,.25);padding:6px 0;min-width:168px;transform:rotate(.6deg)}
@@ -158,6 +164,76 @@ html[style*="--pen-line"] .foot .mail{--ml:6px}
 
 .prop{position:absolute;pointer-events:none;display:none;filter:drop-shadow(2px 3px 3px rgba(42,37,33,.3))}
 
+/* 두 시선: 내가 본 우리 애 ↔ 우리 애가 본 나 */
+.pair .lead{margin-bottom:26px}
+.pairs{display:flex;justify-content:center;align-items:flex-start;gap:2vw;max-width:720px;margin:0 auto}
+.pp{width:min(280px,40vw);container-type:inline-size;filter:drop-shadow(0 6px 10px rgba(42,37,33,.18))}
+.pp .pr{padding:5cqw 5cqw 6cqw}
+.pp .pr .ds{right:5cqw;bottom:5cqw;font-size:4.6cqw}
+.pp.a{transform:rotate(-3deg)}.pp.b{transform:rotate(2.5deg);margin-top:34px}
+.pp figcaption{position:relative;isolation:isolate;width:fit-content;max-width:100%;margin:-4cqw auto 0;padding:10px 18px 9px;text-align:center;font-family:var(--f-title),sans-serif;font-size:clamp(14px,6.6cqw,19px);line-height:1.3}
+.pp figcaption::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/tape-label.webp) center/100% 100% no-repeat}
+.pp.b figcaption{color:var(--rose)}
+.arw{width:min(64px,11vw);flex:none;margin-top:min(150px,26vw)}
+
+/* 우리 애 한마디: 사진 한 장과 메모지 석 장 */
+.memos{position:relative;container-type:inline-size;width:min(440px,92vw);aspect-ratio:1/1.02}
+.memos>*{position:absolute}
+.memos .pr{left:2cqw;top:6cqw;width:48cqw;padding:3cqw 3cqw 3.6cqw;transform:rotate(-3deg);box-shadow:0 6px 12px -6px rgba(42,37,33,.35)}
+.memos .memo{width:44cqw;aspect-ratio:1;background:url(img/memo.webp) center/contain no-repeat;--memo-fs:5.3cqw}
+.memos .m1{left:53cqw;top:0;transform:rotate(6deg)}
+.memos .m2{left:50cqw;top:38cqw;transform:rotate(-5deg)}
+.memos .m3{left:14cqw;top:60cqw;transform:rotate(3deg)}
+.memos .memo .words{font-size:var(--memo-fs)}
+
+/* 날마다 쌓이는 추억: 앨범 달력 · 매달 인화지 · 꾸민 사진 */
+.memrow{display:grid;grid-template-columns:1fr;gap:42px;justify-items:center;margin:28px 0 34px}
+.cal{position:relative;container-type:inline-size;width:min(330px,84vw);background:var(--print);border:1px solid #d8cfbd;padding:9cqw 5cqw 6cqw;transform:rotate(-1.5deg);box-shadow:0 1px 2px rgba(42,37,33,.22),0 12px 22px -14px rgba(42,37,33,.4)}
+.cal .tp{position:absolute;left:34%;top:-4.5cqw;width:34%;transform:rotate(-4deg)}
+.cal .mh{font-family:var(--f-title),sans-serif;font-size:7.4cqw;text-align:center;line-height:1.3;margin-bottom:3cqw;min-height:1.3em}
+.cal .wk,.cal .days{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.cal .wk{font-size:4.2cqw;color:var(--env);border-bottom:1px solid #e2dacb;padding-bottom:1.5cqw;margin-bottom:1cqw}
+.cal .days span{position:relative;display:grid;place-items:center;aspect-ratio:1/1.05;font-size:4cqw;color:var(--ink2)}
+.cal .days .p::after,.cal .days .b::after{content:"";position:absolute;inset:6%;background:url(img/paw-dog.webp) center/72% no-repeat;opacity:.85;transform:rotate(-12deg)}
+.cal .days .p:nth-child(2n)::after{transform:rotate(14deg)}
+.cal .days .b::after{inset:-18%;background:url(img/stamp-birthday.webp) center/contain no-repeat;opacity:.9;transform:rotate(-8deg)}
+.psheet{position:relative;container-type:inline-size;width:min(330px,84vw);background:var(--print);border:1px solid #d8cfbd;padding:6cqw 5cqw 7cqw;transform:rotate(1.6deg);box-shadow:0 1px 2px rgba(42,37,33,.22),0 12px 22px -14px rgba(42,37,33,.4)}
+.psheet .pt{font-family:var(--f-title),sans-serif;font-size:7cqw;line-height:1.3;margin-bottom:4cqw;min-height:1.3em}
+.psheet .fs{display:grid;grid-template-columns:repeat(4,1fr);gap:2.2cqw;background:#211c19;padding:4.6cqw 2.6cqw;margin-bottom:3cqw;
+ background-image:repeating-linear-gradient(90deg,#d9d0bf 0 2.4cqw,transparent 2.4cqw 5cqw),repeating-linear-gradient(90deg,#d9d0bf 0 2.4cqw,transparent 2.4cqw 5cqw);
+ background-size:100% 1.6cqw,100% 1.6cqw;background-position:0 1.4cqw,0 calc(100% - 1.4cqw);background-repeat:no-repeat}
+.psheet .fs img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.psheet .st{position:absolute;right:-6cqw;bottom:-9cqw;width:30cqw;transform:rotate(-14deg);opacity:.88}
+.deco-p{position:relative;container-type:inline-size;width:min(250px,64vw);margin-top:10px}
+.deco-p .pr{padding:5cqw 5cqw 7cqw;transform:rotate(-2deg);box-shadow:0 1px 2px rgba(42,37,33,.22),0 12px 22px -14px rgba(42,37,33,.4)}
+.deco-p>img{position:absolute;filter:drop-shadow(1px 2px 2px rgba(42,37,33,.3))}
+.deco-p .k1{left:22cqw;top:-7cqw;width:56cqw;transform:rotate(-5deg)}
+.deco-p .k2{left:-9cqw;top:52cqw;width:30cqw;transform:rotate(-14deg)}
+.deco-p .k3{right:-1cqw;bottom:1cqw;width:24cqw;transform:rotate(-90deg)}
+.deco-p .k4{right:-12cqw;top:22cqw;width:32cqw;transform:rotate(28deg)}
+.deco-p .k5{left:8cqw;bottom:-6cqw;width:20cqw;transform:rotate(12deg)}
+.memlist{max-width:44em;margin:0 auto}
+
+/* 단골 카드: 두 아이 눈으로 본 같은 순간 + 혜택 */
+.multi{position:relative;container-type:inline-size;width:min(400px,90vw);aspect-ratio:1/1}
+.multi>*{position:absolute}
+.multi .pr{width:46cqw;padding:3cqw 3cqw 3.6cqw;box-shadow:0 1px 2px rgba(42,37,33,.22),0 10px 18px -10px rgba(42,37,33,.4)}
+.multi .p1{left:3cqw;top:10cqw;transform:rotate(-4deg)}
+.multi .p2{left:48cqw;top:16cqw;transform:rotate(3deg)}
+.multi .th{position:absolute;left:-5cqw;top:-6cqw;width:17cqw;aspect-ratio:1;object-fit:cover;border:1.6cqw solid var(--print);box-shadow:0 1px 3px rgba(42,37,33,.35);transform:rotate(-8deg)}
+.multi .soft{filter:url(#dog) blur(1.4px) brightness(.92)}
+.multi .st{left:64cqw;top:76cqw;width:28cqw;transform:rotate(12deg);opacity:.9}
+.card .slipcard{max-width:600px}
+.benefits{list-style:none;display:grid;gap:10px;margin:16px 0 4px}
+.benefits li{position:relative;padding-left:34px;line-height:1.55}
+.benefits li::before{content:"";position:absolute;left:0;top:.05em;width:24px;height:24px;background:url(img/paw-dog.webp) center/contain no-repeat;transform:rotate(-12deg);opacity:.9}
+.benefits li:nth-child(2n)::before{transform:rotate(10deg)}
+
+/* 마지막 안내 */
+.end{text-align:center;padding-bottom:72px}
+.end .bundle{width:min(200px,48vw);margin:0 auto 14px;transform:rotate(-5deg);filter:drop-shadow(2px 4px 4px rgba(42,37,33,.3))}
+.end h2{margin-bottom:0}
+
 /* ================= 안내 쪽(방침·약관·도움말·지우기·회사) ================= */
 /* 작업대 위에 놓인 흰 종이 한 장. 위 가장자리에 펠트 아이가 매달리거나 물건이 놓인다 */
 .docmain{padding-top:56px;padding-bottom:30px}
@@ -229,6 +305,10 @@ html[style*="--pen-line"] .foot .mail{--ml:6px}
  .hold{margin-top:12px;margin-bottom:56px}
  .sec{padding-top:64px;padding-bottom:64px}
  .sheet{padding:56px 56px 48px}
+ .memrow{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:28px}
+ .memrow .cal,.memrow .psheet{width:100%;max-width:330px}.memrow .deco-p{width:100%;max-width:250px}
+ .memos{width:min(440px,44vw)}.multi{width:min(400px,40vw)}
+ .memrow .psheet{margin-top:30px}.memrow .deco-p{margin-top:18px}
  .docmain{padding-top:76px}
 }
 @media (min-width:1080px){
