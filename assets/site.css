@@ -32,7 +32,11 @@ em{font-style:normal;color:var(--rose)}
 .lang summary .hint{position:absolute;right:calc(100% + 2px);top:50%;transform:translateY(-70%) rotate(-4deg);display:flex;align-items:flex-end;gap:2px;white-space:nowrap;pointer-events:none;font-family:var(--f-hand),cursive;font-size:21px;line-height:1;color:var(--rose)}
 .lang summary .hint svg{width:34px;height:20px;flex:none;margin-bottom:-8px}
 .lang[open] summary .hint{opacity:0}
-@media (max-width:419px){.lang summary .hint{font-size:17px}.lang summary .hint svg{width:24px}.lang summary{padding:0 22px 0 20px}}
+/* 좁은 폰: 로고와 겹치지 않게 버튼 안 둘째 줄로 */
+@media (max-width:519px){.lang summary{flex-wrap:wrap;justify-content:center;align-content:center;row-gap:0;padding-top:8px;padding-bottom:8px}
+ .lang summary .hint{position:static;order:3;flex-basis:100%;justify-content:center;transform:none;font-size:16px;line-height:1.1}
+ .lang summary .hint svg{display:none}}
+@media (max-width:419px){.lang summary{padding:0 22px 0 20px}}
 .lang[open] summary,.lang summary:active{transform:translateY(2px)}
 .lang[open] summary::before,.lang summary:active::before{filter:drop-shadow(0 1px 1px rgba(42,37,33,.3))}
 .lang ul{position:absolute;right:0;top:calc(100% + 6px);list-style:none;background:var(--print);border:1px solid #cfc6b4;box-shadow:0 2px 4px rgba(42,37,33,.25);padding:6px 0;min-width:168px;transform:rotate(.6deg)}
