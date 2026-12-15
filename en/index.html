@@ -88,10 +88,8 @@
 <section class="sec wrap" aria-labelledby="h-eye">
  <img class="prop" src="../assets/img/loupe.webp" alt="" loading="lazy" style="width:86px;right:2%;bottom:30px;transform:rotate(-28deg)">
  <div class="eye">
-  <div class="hold" id="hold">
-   <div class="pr"><div class="im"><img class="dog-eye" src="../assets/img/owner-en-2.webp" alt="Sample photo seen through a pet&#x27;s eyes" loading="lazy"><img class="raw" src="../assets/img/owner-en-2.webp" alt="" loading="lazy"><div class="ds" data-always data-date="2026-12-09"></div></div></div>
-   <button class="curl" type="button" aria-label="Hold to see the original"></button>
-   <span class="holdtip" aria-hidden="true">Hold to see the original</span>
+  <div class="eyepr">
+   <div class="pr"><div class="im"><img class="dog-eye" src="../assets/img/owner-en-2.webp" alt="Sample photo seen through a pet&#x27;s eyes" loading="lazy"><div class="ds" data-always data-date="2026-12-09"></div></div></div>
   </div>
   <div><h2 id="h-eye">Through your pet&#x27;s eyes</h2>
    <ul class="eyelist lead"><li><b>Color</b>Dogs and cats see fewer colors than we do, mostly yellows and blues.</li><li><b>Blur and brightness</b>Adjusted for your pet&#x27;s age and face shape.</li><li><b>Eye level</b>Set your phone at about your pet&#x27;s eye level to see yourself the way they look up at you.</li></ul>
@@ -120,9 +118,9 @@
 
 <section class="sec wrap card" aria-labelledby="h-card">
  <div class="duo flip">
-  <div class="multi" role="img" aria-label="Sample: the same moment, seen through two pets&#x27; eyes">
+  <div class="multi" role="img" aria-label="Sample: two photos, each seen through a different pet&#x27;s eyes">
    <div class="pr p1"><div class="im"><img class="dog-eye" src="../assets/img/owner-en-1.webp" alt="" loading="lazy"></div><img class="th" src="../assets/img/pet-en.webp" alt=""></div>
-   <div class="pr p2"><div class="im"><img class="dog-eye soft" src="../assets/img/owner-en-1.webp" alt="" loading="lazy"></div><img class="th" src="../assets/img/pet-boree.webp" alt=""></div>
+   <div class="pr p2"><div class="im"><img class="dog-eye soft" src="../assets/img/owner-en-2.webp" alt="" loading="lazy"></div><img class="th" src="../assets/img/pet-boree.webp" alt=""></div>
    <img class="st" src="../assets/img/stamp-family.webp" alt="">
   </div>
   <div class="slipcard"><h2 id="h-card">Member card</h2>
@@ -160,16 +158,8 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&L.open){L.open=fals
 document.addEventListener("click",e=>{if(L.open&&!L.contains(e.target))L.open=false});
 </script>
 <script>
-// 누르고 있으면 원래 사진: 귀퉁이는 누르자마자, 사진 위는 0.25초 길게 누를 때만(밀어서 스크롤하면 켜지지 않음)
-const h=document.getElementById("hold"),on=v=>h.classList.toggle("on",v);let tm=0;
-const stop=()=>{clearTimeout(tm);on(false)};
-h.addEventListener("pointerdown",e=>{if(e.target.closest(".curl")){e.preventDefault();on(true);return}tm=setTimeout(()=>on(true),250)});
-["pointerup","pointercancel","pointerleave"].forEach(t=>h.addEventListener(t,stop));
-h.addEventListener("pointermove",e=>{if(!h.classList.contains("on")&&e.pointerType!=="mouse")clearTimeout(tm)});
-h.addEventListener("contextmenu",e=>e.preventDefault());
-const c=h.querySelector(".curl");c.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();on(true)}});c.addEventListener("keyup",()=>on(false));c.addEventListener("blur",()=>on(false));
 if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&"IntersectionObserver" in window){
- const els=[...document.querySelectorAll(".pp,.steps .shot,.peek,.memos .memo,.cal,.psheet,.deco-p,.blind .obj,.hold,.keep .box,.film .strip,.multi .pr")];
+ const els=[...document.querySelectorAll(".pp,.steps .shot,.peek,.memos .memo,.cal,.psheet,.deco-p,.blind .obj,.eyepr,.keep .box,.film .strip,.multi .pr")];
  els.forEach(el=>el.style.opacity="0");
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);el.style.opacity="";
   el.animate([{opacity:0,translate:"0 -18px",scale:"1.03"},{opacity:1,translate:"0 0",scale:"1",offset:.65},{translate:"0 0"}],{duration:600,easing:"cubic-bezier(.25,.7,.35,1)",delay:80*(els.indexOf(el)%3)})}),{threshold:.25});
